@@ -1,3 +1,13 @@
+## [0.0.41] - 2026-12-14
+### Changed
+- Bass, treble, balance and DND entities now get entity IDs built from the device name and zone
+  number, matching `media_player` (issue #28): `number.htd_lync_12_zone_01_bass`,
+  `switch.htd_lync_12_zone_01_dnd`. They were built from the zone's display name, so two zones
+  with the same name collided and an ID could stop matching its zone after a rename.
+- **Existing installs keep their current entity IDs.** Only entities registered for the first
+  time get the new scheme, so automations and dashboards are unaffected. See "Entity IDs" in the
+  README, including how to change an ID by hand.
+
 ## [0.0.40] - 2026-09-30
 ### Fixed
 - Startup no longer sends one all-zones status query per zone (issue #31). Each `media_player`

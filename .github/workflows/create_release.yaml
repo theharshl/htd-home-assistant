@@ -32,6 +32,9 @@ jobs:
             echo "Version $VERSION is not published. Proceeding."
           fi
 
+      - name: Release notes from CHANGELOG
+        run: python3 .github/scripts/release_notes.py "${{ steps.manifest-info.outputs.version }}" custom_components/htd/CHANGELOG.md > release_notes.md
+
       - name: Package
         run: cd custom_components/htd && zip -r ../../htd.zip * && cd ../..
 
@@ -42,4 +45,5 @@ jobs:
         with:
           name: v${{ steps.manifest-info.outputs.version }}
           tag_name: v${{ steps.manifest-info.outputs.version }}
+          body_path: release_notes.md
           files: htd.zip

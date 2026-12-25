@@ -159,3 +159,32 @@ def test_create_entry_defaults_state_restoration_to_off():
 
     data = flow.async_create_entry.call_args.kwargs["data"]
     assert data[CONF_RESTORE_LAST_STATE] is False
+
+
+def _connection_schema(config_entry=None):
+    """The connection form as {field: default}, without voluptuous."""
+    fields = {}
+
+    def field(name, default=None):
+        fields[name] = default
+        return name
+
+    with patch.object(config_flow, "vol") as vol:
+        vol.Required = vol.Optional = field
+        config_flow.get_connection_settings_schema(config_entry)
+
+    return fields
+
+
+def test_initial_network_form_leaves_the_name_to_the_device_step():
+    """A None default for the name made a form with only host and port fail."""
+    assert set(_connection_schema()) == {CONF_HOST, CONF_PORT}
+
+
+def test_options_network_form_still_offers_the_current_name():
+    entry = MagicMock(title="Living Room HTD")
+
+    fields = _connection_schema(entry)
+
+    assert fields[config_flow.CONF_DEVICE_NAME] == "Living Room HTD"
+    assert config_flow.CONF_RESTORE_LAST_STATE in fields

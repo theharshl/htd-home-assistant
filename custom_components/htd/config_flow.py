@@ -630,16 +630,15 @@ def get_connection_settings_schema(config_entry: ConfigEntry | None = None):
     else:
         host = None
         port = HtdConstants.DEFAULT_PORT
-        device_name = None
-        restore_last_state = False
 
     schema = {
         vol.Required(CONF_HOST, default=host): cv.string,
         vol.Required(CONF_PORT, default=port): cv.port,
-        vol.Optional(CONF_DEVICE_NAME, default=device_name): cv.string,
     }
 
+    # initial setup asks for the name in the device step
     if config_entry is not None:
+        schema[vol.Optional(CONF_DEVICE_NAME, default=device_name)] = cv.string
         schema[
             vol.Optional(CONF_RESTORE_LAST_STATE, default=restore_last_state)
         ] = cv.boolean
